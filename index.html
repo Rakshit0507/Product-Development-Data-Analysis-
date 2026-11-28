@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>VELOOP Insights Hub (Simulated Data)</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b2030;--mu:#667085;--br:#e4e7ee;--ac:#5b4bdb;--ok:#12a36b;--wr:#d98a00;--bd:#d6453d;--tr:#eceafd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1b1f2b;--tx:#eceef5;--mu:#98a0b5;--br:#2b3040;--ac:#8f84ff;--ok:#3ecf94;--wr:#f0b240;--bd:#ff7b72;--tr:#2a2650;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1b1f2b;--tx:#eceef5;--mu:#98a0b5;--br:#2b3040;--ac:#8f84ff;--ok:#3ecf94;--wr:#f0b240;--bd:#ff7b72;--tr:#2a2650;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:20px 20px 8px;max-width:1150px;margin:auto}h1{margin:0;font-size:22px}.sub{color:var(--mu);font-size:13px}
+.badge{display:inline-block;background:var(--wr);color:#000;font-weight:700;font-size:11px;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
+main{max-width:1150px;margin:auto;padding:8px 20px 30px;display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.k,.c{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:14px}
+.k b{display:block;font-size:24px;color:var(--ac)}.k span{color:var(--mu);font-size:12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+h2{font-size:15px;margin:0 0 4px}.n{color:var(--mu);font-size:12px;margin:0 0 10px}
+.r{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;margin:5px 0;font-size:12.5px}
+.t{background:var(--tr);border-radius:5px;height:14px;overflow:hidden}.t i{display:block;height:100%;background:var(--ac);border-radius:5px}
+.r em{font-style:normal;color:var(--mu);text-align:right}.warn .t i{background:var(--bd)}
+.cols{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:6px}.cols div{flex:1;text-align:center;font-size:11px;color:var(--mu)}
+.cols i{display:block;background:var(--ac);border-radius:5px 5px 0 0;margin:2px auto 3px;width:70%}
+.q{border-left:4px solid var(--wr);padding:6px 10px;margin:6px 0;background:var(--tr);border-radius:6px;font-size:12.5px}.q.h{border-color:var(--bd)}
+.tabs button{border:1px solid var(--br);background:var(--card);color:var(--tx);padding:4px 10px;border-radius:14px;cursor:pointer;font-size:12px}.tabs button.on{background:var(--ac);color:#fff}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:0 20px 20px}
+</style></head><body>
+<header><h1>VELOOP Insights Hub<span class="badge">SIMULATED DATA</span></h1>
+<div class="sub">User Behavior &amp; Engagement · <span id="per"></span> · Every figure reads "In the simulated dataset…", never an actual VELOOP metric.</div></header>
+<main>
+<div class="kpis" id="kpis"></div>
+<div class="g2">
+<div class="c"><h2>Growth: monthly active users</h2><p class="n">Distinct users with a session. Sep 2026 covers 1–15 Sep only.</p><div class="cols" id="mau"></div><div style="margin-top:10px"><b id="dauT" style="font-size:12px"></b></div></div>
+<div class="c"><h2>Task outcomes</h2><p class="n">Share of all task activity records.</p><div id="ts"></div><h2 style="margin-top:12px">Failure reasons</h2><div id="fr"></div></div>
+</div>
+<div class="g2">
+<div class="c"><h2>Task completion rate by category</h2><p class="n">Completed ÷ all records in category.</p><div id="cat"></div></div>
+<div class="c"><h2>Feature engagement</h2><p class="n">Unique users per feature (bar) and success-event rate of events.</p><div class="tabs" id="ft"></div><div id="feat"></div></div>
+</div>
+<div class="g2">
+<div class="c"><h2>Acquisition source</h2><div id="src"></div></div>
+<div class="c"><h2>Primary device</h2><div id="dev"></div><h2 style="margin-top:12px">Onboarding status</h2><div id="onb"></div></div>
+<div class="c"><h2>Account status</h2><div id="acct"></div><h2 style="margin-top:12px">Session entry point</h2><div id="ent"></div></div>
+</div>
+<div class="c"><h2>Data quality &amp; caveats (feeds Assumption Register)</h2><p class="n">Findings recomputed from the supplied files.</p><div id="dq"></div></div>
+</main><footer>Source: VELOOP Task 02 simulated behavior workbook (Users, Sessions, Events, Daily Activity, Tasks, Milestones). Wallet, Withdrawal and Referral transaction data were not supplied.</footer>
+<script>
+const D={"kpi": {"users": 1000, "sessions": 7913, "events": 35704, "tasks": 9846, "avgdur": 51.8, "active_users": 984}, "dau": {"2026-04": 4.1, "2026-05": 13.6, "2026-06": 25.5, "2026-07": 41.5, "2026-08": 71.7, "2026-09": 124.3}, "mau": {"2026-04": 76, "2026-05": 210, "2026-06": 341, "2026-07": 502, "2026-08": 701, "2026-09": 673}, "sess_m": {"2026-04": 111, "2026-05": 454, "2026-06": 827, "2026-07": 1426, "2026-08": 2555, "2026-09": 2540}, "task_status": {"Completed": 5627, "Abandoned": 2051, "Failed": 1520, "Pending": 648}, "reward": {"Credited": 5627, "Not Credited": 3571, "Pending": 648}, "fail": {"Validation failed": 732, "Task unavailable": 722, "Timeout": 710, "Incomplete action": 706, "User exited": 701}, "cat": {"Advertisement": [2203, 57.9], "App Task": [1327, 57.6], "CAPTCHA": [1143, 57.5], "Game": [1008, 56.4], "Mission": [985, 56.4], "Promotional Task": [901, 58.2], "Social Activity": [1020, 56.1], "Survey": [1259, 56.3]}, "dev": {"Android": 675, "Windows": 148, "iOS": 125, "macOS": 52}, "src": {"Organic Search": 258, "Direct": 194, "Social Media": 162, "Referral": 154, "Other": 97, "WhatsApp": 75, "Telegram": 60}, "onb": {"Completed": 685, "Started": 162, "Not Started": 153}, "acct": {"Active": 602, "Inactive": 248, "Pending Verification": 84, "Suspended": 66}, "sstat": {"Completed": 7913}, "feat": [["Badges", 674, 1832, 506], ["CAPTCHA", 824, 2733, 527], ["Daily Reward", 835, 2499, 648], ["Exchange Center", 720, 1690, 0], ["Follow & Earn", 685, 1659, 489], ["Leaderboard", 686, 1836, 0], ["Level System", 773, 2427, 615], ["Mining Rewards", 799, 2616, 698], ["Missions", 771, 2780, 440], ["Referral", 811, 2521, 715], ["Spin the Wheel", 763, 2425, 489], ["Streak Rewards", 832, 2734, 740], ["Tap & Earn", 800, 2654, 632], ["Wallet", 810, 2172, 0], ["Watch Ads", 836, 3126, 547]], "entry": {"Direct Feature": 1376, "Notification": 1352, "Home": 1346, "Wallet": 1318, "Referral Page": 1290, "Help/Support": 1231}, "ms": {"first_feature_use": 423, "seventh_active_day": 421, "third_active_day": 416, "first_referral_activity": 406, "first_task_completion": 403, "level_up": 399, "first_mission": 394, "first_task_start": 393, "first_reward_activity": 392, "first_login": 389, "first_spin": 387, "first_streak": 376}, "audit_extra": 10, "audit_lower": 5, "eventfail": {"Started": 18628, "Success": 14428, "Abandoned": 1764, "Failed": 884}, "dup_ev": 0, "orph_sess": 0, "orph_u": 0, "xmatch": {"status": 42.9, "reg": 0.0, "src": 17.1}, "nulls": {"exit_feature": 466, "task_completed_at": 4219, "failure_reason": 6275}, "period": ["2026-04-02", "2026-09-15"], "completed_credited": [5627, 5627, 5627], "retained": null};
+const $=id=>document.getElementById(id),f=n=>n.toLocaleString('en-US'),p=(a,b)=>(a/b*100).toFixed(1)+'%';
+const mn={'2026-04':'Apr','2026-05':'May','2026-06':'Jun','2026-07':'Jul','2026-08':'Aug','2026-09':'Sep*'};
+$('per').textContent=D.period[0]+' to '+D.period[1];
+const K=D.kpi,done=D.task_status.Completed,ev=D.eventfail;
+$('kpis').innerHTML=[[f(K.users),'Users'],[f(K.active_users),'Users with ≥1 session'],[f(K.sessions),'Sessions'],[K.avgdur+'s','Avg session length'],[f(K.events),'Feature events'],[p(done,K.tasks),'Completed share of all task records'],[p(ev.Success,ev.Success+ev.Failed+ev.Abandoned),'Success share of terminal-status events']].map(x=>`<div class="k"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const mx=Math.max(...Object.values(D.mau));
+$('mau').innerHTML=Object.entries(D.mau).map(([k,v])=>`<div>${f(v)}<i style="height:${v/mx*100}px"></i>${mn[k]}</div>`).join('');
+$('dauT').textContent='Avg daily active users (days with activity): '+Object.entries(D.dau).map(([k,v])=>mn[k]+' '+v).join(' · ');
+function bars(id,rows,tot,cls){$(id).innerHTML=rows.map(([l,v,t])=>`<div class="r ${cls||''}"><span>${l}</span><div class="t"><i style="width:${Math.min(100,v/(tot||Math.max(...rows.map(r=>r[1])))*100)}%"></i></div><em>${t||f(v)}</em></div>`).join('')}
+const obj=(o,t)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,t?p(v,t):f(v)]);
+bars('ts',obj(D.task_status,K.tasks),K.tasks);bars('fr',obj(D.fail,Object.values(D.fail).reduce((a,b)=>a+b)),Object.values(D.fail).reduce((a,b)=>a+b));
+bars('cat',Object.entries(D.cat).sort((a,b)=>b[1][1]-a[1][1]).map(([k,v])=>[k,v[1],v[1]+'% ('+f(v[0])+')']),100);
+bars('src',obj(D.src,K.users),K.users);bars('dev',obj(D.dev,K.users),K.users);bars('onb',obj(D.onb,K.users),K.users);bars('acct',obj(D.acct,K.users),K.users);bars('ent',obj(D.entry),null);
+let mode='u';function feat(){const r=D.feat.map(x=>mode=='u'?[x[0],x[1],f(x[1])]:[x[0],x[3]/x[2]*100,x[3]?(x[3]/x[2]*100).toFixed(1)+'%':'0 (none)']);r.sort((a,b)=>b[1]-a[1]);bars('feat',r,mode=='u'?K.users:Math.max(...r.map(x=>x[1])));document.querySelectorAll('#feat .r').forEach((e,i)=>{if(mode!='u'&&r[i][1]==0)e.classList.add('warn')});document.querySelectorAll('#ft button').forEach(b=>b.classList.toggle('on',b.dataset.m==mode))}
+$('ft').innerHTML='<button data-m="u">Unique users</button> <button data-m="s">Success-event rate</button>';
+document.querySelectorAll('#ft button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;feat()});feat();
+const X=D.xmatch,z=D.feat.filter(x=>!x[3]).map(x=>x[0]).join(', ');
+$('dq').innerHTML=[['h',`Completed tasks (${f(D.completed_credited[0])}) equal Credited rewards (${f(D.completed_credited[1])}) 1:1, so "activity occurred" vs "reward credited" cannot be tested (A008).`],
+['h',`The two user files disagree on shared IDs: registration timestamps match ${X.reg}%, account status ${X.status}%, acquisition source ${X.src}%. Behavior metrics here use the Behavior users file only (A004).`],
+['',`${z} record no success event at all. This may mean the features are not implemented or events are not emitted (A001, A012). Not assumed either way.`],
+['',`Every session has status "Completed", so session abandonment cannot be measured. ${f(D.nulls.exit_feature)} sessions have no exit feature.`],
+['',`Events audit sheet has ${D.audit_extra} extra rows and mixed-case feature names versus the clean events file. Event IDs and session/user keys in the clean files have no duplicates or orphans.`],
+['',`Pending tasks: ${f(D.task_status.Pending)}. Task completion time is blank for ${f(D.nulls.task_completed_at)} non-completed rows (expected).`],
+['',`Not covered: Wallet, Withdrawal, Reward ledger and Referral conversion data were not supplied, so those KPIs are design-only (A005, A014).`]].map(x=>`<div class="q ${x[0]}">${x[1]}</div>`).join('');
+</script></body></html>
